@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-09-18T07:24:51.193Z",
+  "wave": "wave-1c",
+  "port": "dubrovnik",
+  "destSlug": "dubrovnik",
+  "displayName": "Dubrovnik",
+  "portIdentityNote": "Dubrovnik Gruž cruise terminal — ≠ Kotor",
+  "minPublishRows": 15,
+  "counts": {
+    "2026": 227,
+    "2027": 346,
+    "2028_discovery": 171,
+    "2028_published": 28,
+    "public_total": 600
+  },
+  "partial2026": true,
+  "filter2028": {
+    "decision": "PUBLISH",
+    "reason": "validated 28 >= MIN_PUBLISH_ROWS 15 — publish validated only; held 143 restricted/unvalidated",
+    "validatedCount": 28,
+    "tier2AzamaraVenice": 0
+  },
+  "timeCompleteness": {
+    "2026": {
+      "total": 227,
+      "arrival": 175,
+      "departure": 163,
+      "both": 163,
+      "neither": 52,
+      "pctBoth": 71.8
+    },
+    "2027": {
+      "total": 346,
+      "arrival": 249,
+      "departure": 226,
+      "both": 226,
+      "neither": 97,
+      "pctBoth": 65.3
+    },
+    "2028": {
+      "total": 28,
+      "arrival": 28,
+      "departure": 28,
+      "both": 28,
+      "neither": 0,
+      "pctBoth": 100
+    }
+  },
+  "berthPolicy": "unknown — no generic terminals published",
+  "contaminationPurged": [],
+  "wireSchedulesTs": null,
+  "placeholderPurged": true
+}
