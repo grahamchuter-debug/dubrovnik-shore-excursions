@@ -56,7 +56,7 @@ export default function HomePage() {
             <Link href="/cruise-planner" className="btn-secondary bg-white/10 text-white border-white/30 hover:bg-white/20">Use the Cruise Planner</Link>
           </div>
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/80">
-            <span className="inline-flex items-center gap-2"><span aria-hidden="true">✓</span> Dubrovnik Highlights — Editor&apos;s Choice</span>
+            <span className="inline-flex items-center gap-2"><span aria-hidden="true">✓</span> Small Group Highlights of Dubrovnik — 4 hours, €142</span>
             <span className="inline-flex items-center gap-2"><span aria-hidden="true">✓</span> Honest comparisons, not brochure copy</span>
             <span className="inline-flex items-center gap-2"><span aria-hidden="true">✓</span> Return-to-ship reassurance</span>
           </div>
@@ -111,7 +111,7 @@ export default function HomePage() {
           <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="section-title">Shore Excursions</h2>
-              <p className="section-subtitle">Balanced recommendations — Dubrovnik Highlights is our Editor&apos;s Choice, but we compare every option honestly.</p>
+              <p className="section-subtitle">A four-hour small-group Old Town tour, and other ways to spend the day.</p>
             </div>
             <Link href="/shore-excursions" className="btn-secondary shrink-0">All Excursions</Link>
           </div>
@@ -129,7 +129,7 @@ export default function HomePage() {
                   <div className="p-6">
                     <h3 className="font-display text-lg font-bold text-gray-900 group-hover:text-coastal-800">{e.title}</h3>
                     <p className="mt-2 text-sm text-gray-600 line-clamp-2">{e.tagline}</p>
-                    <p className="mt-3 text-xs font-medium text-coastal-700">{e.duration} · {e.pace}</p>
+                    <p className="mt-3 text-xs font-medium text-coastal-700">{e.priceLabel ? `${e.priceLabel} · ` : ""}{e.duration} · {e.pace}</p>
                   </div>
                 </Link>
               );

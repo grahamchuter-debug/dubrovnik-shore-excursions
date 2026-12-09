@@ -11,7 +11,7 @@ import { excursionsHubImage, getExcursionImage } from "@/lib/images";
 export const metadata = buildMetadata({
   title: "Dubrovnik Shore Excursions",
   description:
-    "Dubrovnik shore excursions for cruise passengers — Dubrovnik Highlights (Editor's Choice), Adriatic highlights, Lokrum & Mount Srđ, luxury experiences, Dubrovnik walking days and future private, food and wine tours.",
+    "Dubrovnik shore excursions for cruise passengers — Small Group Highlights of Dubrovnik, a four-hour Old Town tour, plus Lokrum, Mount Srđ and walking days.",
   path: "/shore-excursions",
   image: excursionsHubImage.src,
   imageAlt: excursionsHubImage.alt,
@@ -39,7 +39,7 @@ export default function ShoreExcursionsPage() {
         image={excursionsHubImage}
         eyebrow="Adriatic tours"
         title="Dubrovnik Shore Excursions"
-        subtitle="Independent, passenger-first recommendations — Dubrovnik Highlights is our Editor's Choice, but we compare every option honestly so you choose the right Dubrovnik day for your port window."
+        subtitle="Small Group Highlights of Dubrovnik is a four-hour guided Old Town tour, €142 per person."
         compact
       />
       <section className="section-padding">
@@ -83,7 +83,7 @@ export default function ShoreExcursionsPage() {
                   <div className="p-6">
                     <h2 className="font-display text-lg font-bold text-gray-900 group-hover:text-coastal-800">{e.title}</h2>
                     <p className="mt-2 text-sm text-gray-600">{e.tagline}</p>
-                    <p className="mt-3 text-xs font-medium text-coastal-700">{e.duration} · {e.pace}</p>
+                    <p className="mt-3 text-xs font-medium text-coastal-700">{e.priceLabel ? `${e.priceLabel} · ` : ""}{e.duration} · {e.pace}</p>
                     <span className={`mt-2 inline-block ${badge.className}`}>{badge.label}</span>
                     <p className="mt-2 text-xs text-gray-500 line-clamp-2">Best for: {e.bestFor}</p>
                   </div>

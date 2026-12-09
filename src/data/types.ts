@@ -3,7 +3,7 @@ export interface FAQ {
   answer: string;
 }
 
-export type Pace = "Relaxed" | "Moderate" | "Active";
+export type Pace = "Easy" | "Relaxed" | "Moderate" | "Active";
 
 export interface TimingPhase {
   phase: string;
@@ -24,12 +24,14 @@ export interface ExcursionPage {
   category: string;
   tagline: string;
   duration: string;
+  priceLabel?: string;
   pace: Pace;
   bestFor: string;
   overview: string;
   body: string[];
   highlights: string[];
   included: string[];
+  notIncluded?: string[];
   portLogistics: string;
   tips: string[];
   faqs: FAQ[];

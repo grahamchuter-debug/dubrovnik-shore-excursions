@@ -6,57 +6,62 @@ const PORT_LOGISTICS =
 export const excursions: ExcursionPage[] = [
   {
     slug: "dubrovnik-highlights",
-    title: "Dubrovnik Highlights Shore Excursion",
-    seoTitle: "Dubrovnik Highlights Shore Excursion from Gruž Cruise Port",
-    metaDescription: "Walk city walls, explore Old Town and ride the Mount Srđ cable car on one cruise-timed highlights tour from Gruž with return-to-ship confidence.",
-    category: "Highlights",
-    tagline: "Walls, Stradun and summit views — Dubrovnik's essential trio on a single port day.",
-    duration: "6–7 hours",
-    pace: "Moderate",
-    bestFor: "First-time visitors with a standard 8–10 hour port call",
-    overview: "Walls, Stradun and summit views — Dubrovnik's essential trio on a single port day.",
+    title: "Small Group Highlights of Dubrovnik",
+    seoTitle: "Small Group Highlights of Dubrovnik Shore Excursion",
+    metaDescription: "A four-hour small-group tour of Dubrovnik: the bridge panorama, Pile Gate, Stradun and the historic Old Town. €142 per person. Free cancellation more than 14 days before departure.",
+    category: "Small group",
+    tagline: "Four hours with a guide in the Old Town, then the rest of your port day is your own.",
+    duration: "4 hours",
+    priceLabel: "€142 per person",
+    pace: "Easy",
+    bestFor: "Cruise passengers who want a guided introduction to the Old Town",
+    overview: "A four-hour small-group sightseeing tour with a guide, from the harbour view at the Dubrovnik bridge to Pile Gate, Stradun and the historic churches of the Old Town.",
     body: [
-      "Walls, Stradun and summit views — Dubrovnik's essential trio on a single port day."
+      "Your guide drives you to the Dubrovnik bridge for the harbour view, then walks with you from Pile Gate along Stradun. You hear the story of the city, the Cathedral of St. Blaise, the Church of St. Francis and the statue of Orlando.",
+      "The group is small, so the guide can stay with you rather than speaking to a coach party. The tour lasts four hours. It does not include city walls admission or a cable car ticket.",
+      "The meeting point is about a 12-minute taxi ride from the cruise port at Gruž. The taxi is not included, and the fare is about €10 each way. You also need a taxi back towards the ship after the tour."
     ],
     highlights: [
-      "Dubrovnik Highlights Shore Excursion",
-      "Walls, Stradun and summit views — Dubrovnik's essential trio on a single port day.",
-      "/Shore Excursions",
-      "/Dubrovnik Highlights Shore Excursion",
-      "Duration: 6–7 hoursPace: ModerateBest for: First-time visitors with a standard 8–10 hour port call",
-      "Dubrovnik Highlights is our Editor's Choice for passengers who want the walled city's headline sights without choosing between ramparts and panoramas. A sequenced route covers the city walls, Stradun walk and Mount Srđ cable car.",
-      "Morning departures from Gruž reach Pile Gate before wall queues peak — timed entry where possible, then a guided Stradun walk with Rector's Palace exterior and Franciscan Monastery context.",
-      "Afternoon cable car ascent to Mount Srđ delivers the iconic aerial view over the walled ellipse and Lokrum Island. Your guide sequences tickets and transfers so afternoon queues do not consume your return buffer."
+      "Four-hour guided sightseeing",
+      "Small-group format, with personal attention from the guide",
+      "Panoramic views from the Dubrovnik bridge",
+      "Pile Gate and the historic Old Town",
+      "Stradun and the historic architecture",
+      "Local history, including the Cathedral of St. Blaise, the Church of St. Francis and the statue of Orlando"
     ],
     included: [
-      "Licensed guide",
-      "Coach or minivan transport",
-      "Wall and cable car tickets where stated",
-      "Return timed to ship"
+      "Small-group guiding for the four-hour tour"
     ],
-    portLogistics: PORT_LOGISTICS,
+    notIncluded: [
+      "Taxi from the cruise port to the meeting point, and back, about 12 minutes and about €10 each way",
+      "Food and drinks",
+      "City walls admission",
+      "Cable car tickets"
+    ],
+    portLogistics: "Ships dock at Gruž. Allow about 12 minutes by taxi to the meeting point. The taxi is not included. Guests must be able to step in and out of the vehicle and walk on old cobblestone streets. This excursion is not wheelchair accessible. Keep about 60 minutes in hand before your ship leaves, after the taxi back.",
     tips: [
-      "Book before sailing in July and August",
-      "Wear sun protection — limited shade on walls",
-      "Comfortable shoes essential for ramparts",
-      "Build my cruise planEnquire about this excursion"
+      "Wear shoes you can walk in on cobblestones",
+      "Bring water. Food and drinks are not included",
+      "Free cancellation more than 14 days before the excursion. From 14 days before, the payment is not refunded. If we cannot provide the excursion, the payment is refunded in full"
     ],
     faqs: [
       {
-        question: "Can I skip the cable car on a highlights tour?",
-        answer:
-          "Many operators offer a walls-focused variant — confirm when booking on shorter calls.",
+        question: "How do I get to the meeting point?",
+        answer: "The meeting point is about a 12-minute taxi ride from the cruise port. The taxi is not included. Allow about €10 each way, and the same for the return towards the ship.",
       },
       {
-        question: "Is this too much for a 7-hour port call?",
-        answer:
-          "Tight — choose old-town-walking-tour or city-walls-walking-tour on shorter calls.",
+        question: "Is the tour wheelchair accessible?",
+        answer: "No. Guests must step in and out of the vehicle and walk on cobblestone streets.",
+      },
+      {
+        question: "Are the city walls or the cable car included?",
+        answer: "No. This is a four-hour guided visit to the bridge, Pile Gate, Stradun and the historic Old Town. Walls admission and cable car tickets are not included.",
       }
     ],
-    relatedExcursionSlugs: ["city-walls-walking-tour", "old-town-walking-tour", "cable-car-panorama"],
+    relatedExcursionSlugs: ["old-town-walking-tour", "city-walls-walking-tour", "cable-car-panorama"],
     relatedGuideSlugs: [],
     featured: true,
-    editorsChoice: true,
+    editorsChoice: false,
     availability: "available",
   },
   {
@@ -626,7 +631,7 @@ export function getFeaturedExcursions() {
 }
 
 export function getEditorsChoiceExcursion() {
-  return excursions.find((e) => e.editorsChoice) ?? excursions[0];
+  return excursions.find((e) => e.editorsChoice);
 }
 
 export function getFutureExcursions() {

@@ -9,7 +9,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, faqSchema, articleSchema } from "@/lib/schema";
 import { getExcursionBySlug, getAllExcursionSlugs, excursions } from "@/data/excursions";
 import { getGuideBySlug } from "@/data/guides";
-import { getExcursionImage } from "@/lib/images";
+import { getExcursionImage, subjectImages } from "@/lib/images";
+import { SITE } from "@/lib/site";
 
 export function generateStaticParams() {
   return getAllExcursionSlugs().map((slug) => ({ slug }));
@@ -44,6 +45,23 @@ export default async function ExcursionDetailPage({ params }: { params: Promise<
           breadcrumbSchema(breadcrumbs),
           faqSchema(e.faqs),
           articleSchema({ title: e.seoTitle, description: e.metaDescription, path: `/shore-excursions/${slug}`, image: image.src }),
+          ...(e.priceLabel
+            ? [{
+                "@context": "https://schema.org",
+                "@type": "TouristTrip",
+                name: e.title,
+                description: e.overview,
+                duration: "PT4H",
+                touristType: "Cruise passengers",
+                url: `${SITE.url}/shore-excursions/${slug}/`,
+                offers: {
+                  "@type": "Offer",
+                  price: "142",
+                  priceCurrency: "EUR",
+                  url: `${SITE.url}/book/${slug}/`,
+                },
+              }]
+            : []),
         ]}
       />
       <PhotoHeroBand image={image} eyebrow={e.editorsChoice ? "Editor's Choice" : e.category} title={e.title} subtitle={e.tagline} compact />
@@ -54,15 +72,24 @@ export default async function ExcursionDetailPage({ params }: { params: Promise<
 
           <div className="mb-8 flex flex-wrap gap-2">
             {e.editorsChoice && <span className="pill-editors-choice">Editor&apos;s Choice</span>}
+            {e.priceLabel && <span className="pill bg-coastal-800 text-white">{e.priceLabel}</span>}
             <span className="pill">Duration: {e.duration}</span>
-            <span className="pill">Pace: {e.pace}</span>
-            <span className="pill-accent">Best for: {e.bestFor}</span>
+            <span className="pill">{e.category}</span>
+            <span className="pill">Activity: {e.pace}</span>
+            {e.priceLabel && <span className="pill-accent">Free cancellation more than 14 days before the excursion</span>}
             {e.availability === "available" && <span className="pill bg-coastal-800 text-white">Available</span>}
             {e.availability === "register-interest" && <span className="pill">Register interest</span>}
             {e.availability === "coming-soon" && <span className="pill">Coming soon</span>}
           </div>
 
           <p className="text-lg leading-relaxed text-gray-700">{e.overview}</p>
+          {slug === "dubrovnik-highlights" && (
+            <div className="mt-8 grid gap-4 sm:grid-cols-3">
+              {[subjectImages.highlights, subjectImages["pile-gate"], subjectImages.stradun].map((photo) => (
+                <img key={photo.src} src={photo.src} alt={photo.alt} className="aspect-[4/3] w-full rounded-xl object-cover" />
+              ))}
+            </div>
+          )}
 
           <div className="prose-body">
             {e.body.map((p, i) => <p key={i}>{p}</p>)}
@@ -177,6 +204,14 @@ export default async function ExcursionDetailPage({ params }: { params: Promise<
               <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-gray-700">
                 {e.included.map((h) => <li key={h}>{h}</li>)}
               </ul>
+              {e.notIncluded && e.notIncluded.length > 0 && (
+                <>
+                  <h3 className="mt-5 font-display text-lg font-bold text-gray-900">Not included</h3>
+                  <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-gray-700">
+                    {e.notIncluded.map((h) => <li key={h}>{h}</li>)}
+                  </ul>
+                </>
+              )}
             </div>
           </div>
 
@@ -193,8 +228,14 @@ export default async function ExcursionDetailPage({ params }: { params: Promise<
           </div>
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <Link href="/cruise-planner" className="btn-primary">Build my cruise plan</Link>
-            <Link href="/enquire" className="btn-secondary">{e.availability === "available" ? "Enquire / book" : "Register interest"}</Link>
+            {e.priceLabel ? (
+              <Link href={`/book/${slug}/`} className="btn-primary">Book now · {e.priceLabel}</Link>
+            ) : (
+              <>
+                <Link href="/cruise-planner" className="btn-primary">Build my cruise plan</Link>
+                <Link href="/enquire" className="btn-secondary">{e.availability === "available" ? "Enquire / book" : "Register interest"}</Link>
+              </>
+            )}
           </div>
 
           {relatedGuides.length > 0 && (

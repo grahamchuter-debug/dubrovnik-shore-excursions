@@ -25,9 +25,9 @@ export const siteImages = {
 } as const;
 
 export const subjectImages: Record<string, SiteImage> = {
-  "old-town": { src: `${B}/old-town.jpg`, alt: "Dubrovnik Old Town marble streets and baroque facades" },
-  walls: { src: `${B}/city-walls.jpg`, alt: "Dubrovnik city walls ramparts above the Adriatic" },
-  "cable-car": { src: `${B}/cable-car.jpg`, alt: "Mount Srđ cable car panorama over Dubrovnik" },
+  "old-town": { src: `${B}/old-town.jpg`, alt: "Dubrovnik Old Town and Lokrum Island from above the walls" },
+  walls: { src: `${B}/city-walls.jpg`, alt: "A sentry post on the Dubrovnik city walls" },
+  "cable-car": { src: `${B}/cable-car.jpg`, alt: "The Dubrovnik cable car at the Mount Srđ station" },
   lokrum: { src: `${B}/lokrum.jpg`, alt: "Lokrum Island across the bay from Dubrovnik Old Town" },
   boat: { src: `${B}/boat.jpg`, alt: "Boat trip along the Dubrovnik coastline" },
   got: { src: `${B}/got.jpg`, alt: "Game of Thrones filming locations in Dubrovnik Old Town" },
@@ -37,7 +37,9 @@ export const subjectImages: Record<string, SiteImage> = {
   beach: { src: `${B}/beach.jpg`, alt: "Beaches near Dubrovnik Old Town and Lapad" },
   coast: { src: `${B}/coast.jpg`, alt: "Adriatic coastline near Dubrovnik" },
   history: { src: `${B}/history.jpg`, alt: "Historic Dubrovnik landmarks for cruise visitors" },
-  highlights: { src: `${B}/highlights.jpg`, alt: "Dubrovnik highlights from cruise port" },
+  highlights: { src: `${B}/dubrovnik-panorama.jpg`, alt: "Panorama of Dubrovnik Old Town and the Adriatic from above the city walls" },
+  "pile-gate": { src: `${B}/pile-gate.jpg`, alt: "Pile Gate, the western entrance to Dubrovnik Old Town" },
+  stradun: { src: `${B}/stradun.jpg`, alt: "Stradun, the main street of Dubrovnik Old Town" },
   luxury: { src: `${B}/luxury.jpg`, alt: "Private Dubrovnik shore excursion experience" },
   photography: { src: `${B}/photography.jpg`, alt: "Photography viewpoints over Dubrovnik" },
   port: siteImages.port,
